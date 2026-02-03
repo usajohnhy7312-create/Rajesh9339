@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000; /* Dark background taaki blast dikhe */
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Pikachu Style */
+        .pikachu {
+            width: 450px; /* Bada size */
+            mix-blend-mode: screen; 
+            animation: pikachu-action 5s infinite;
+            z-index: 2;
+        }
+
+        /* Rocket and Blast */
+        .firework {
+            position: absolute;
+            width: 5px; height: 5px;
+            background: orange;
+            border-radius: 50%;
+            bottom: 0;
+            opacity: 0;
+            animation: rocket-blast 5s infinite;
+            z-index: 1;
+        }
+
+        /* Pikachu Blast par girega */
+        @keyframes pikachu-action {
+            0%, 40% { transform: rotate(0deg) translateY(0); }
+            45% { transform: rotate(90deg) translateY(150px); } /* Blast hua! */
+            80% { transform: rotate(90deg) translateY(150px); } /* Gira rahega */
+            100% { transform: rotate(0deg) translateY(0); } /* Wapas utha */
+        }
+
+        /* Patakha upar jaake fatega */
+        @keyframes rocket-blast {
+            0% { bottom: -100px; opacity: 1; width: 5px; height: 5px; }
+            40% { bottom: 300px; opacity: 1; width: 5px; height: 5px; }
+            42% { 
+                bottom: 300px; 
+                width: 500px; height: 500px; 
+                background: radial-gradient(circle, white, yellow, orange, transparent);
+                opacity: 1;
+                transform: translateX(-50%);
+            }
+            50%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="firework"></div>
+    <img src="http://a.top4top.net/p_1990j031.gif" class="pikachu">
+</div>
+
+</body>
+</html>
